@@ -12,6 +12,7 @@ fi
 
 lib=/var/jb/Library/MobileSubstrate/DynamicLibraries
 log=/var/mobile/eggupdate.log
+roothome=/var/jb/var/root
 opts=(-i "$key" -o StrictHostKeyChecking=no -o BatchMode=yes)
 
 dev() { ssh -p "$port" "${opts[@]}" "root@$host" "$@"; }
@@ -39,7 +40,13 @@ install_tweak() {
 }
 
 step "root ssh on $host:$port"
-dev true || fail "root key login did not answer. The app uses the same login."
+if ! dev true; then
+  step "install the root key through mobile"
+  pub=$(ssh-keygen -y -f "$key")
+  ssh -t -p "$port" -o PubkeyAuthentication=no -o StrictHostKeyChecking=no "mobile@$host" \
+    "sudo sh -c 'mkdir -p $roothome/.ssh && { grep -qxF \"$pub\" $roothome/.ssh/authorized_keys 2>/dev/null || echo \"$pub\" >> $roothome/.ssh/authorized_keys; } && chmod 700 $roothome/.ssh && chmod 600 $roothome/.ssh/authorized_keys'"
+  dev true || fail "root key login is still refused after installing the key in $roothome/.ssh. The app uses the same login."
+fi
 
 step "uiopen"
 dev "command -v uiopen >/dev/null" || fail "uiopen is missing. It ships with Procursus uikittools-ng."
