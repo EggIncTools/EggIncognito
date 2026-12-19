@@ -2,7 +2,7 @@
 .drm-log-host ::deep .drm-log-wrap { display: flex; flex-direction: column; max-height: 18rem; overflow: hidden; }
 .drm-log {
   display: flex;
-  flex: 1 1 0;
+  flex: 0 1 auto;
   flex-direction: column-reverse;
   gap: 0.125rem;
   min-height: 0;
