@@ -2,9 +2,9 @@ using System.Text.Json.Nodes;
 using EggIncognito.Core.Services;
 using EggSharp.GameData;
 using Ei;
-using Spaceship = Ei.MissionInfo.Types.Spaceship;
 using DurationType = Ei.MissionInfo.Types.DurationType;
 using MissionParameters = Ei.ArtifactsConfigurationResponse.Types.MissionParameters;
+using Spaceship = Ei.MissionInfo.Types.Spaceship;
 
 namespace EggIncognito.Tests.GameData;
 

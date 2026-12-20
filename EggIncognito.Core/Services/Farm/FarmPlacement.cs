@@ -1,5 +1,5 @@
-using Ei;
 using EggSharp.GameData.Farm;
+using Ei;
 
 namespace EggIncognito.Core.Services.Farm;
 

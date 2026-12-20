@@ -3,9 +3,9 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using EggIncognito.Core.Services;
 using EggIncognito.Core.Services.Assets;
-using EggSharp.GameData;
 using EggIncognito.Services.Assets;
 using EggIncognito.Services.Auth;
+using EggSharp.GameData;
 using Ei;
 using Google.Protobuf;
 

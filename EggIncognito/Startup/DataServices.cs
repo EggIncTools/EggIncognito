@@ -1,3 +1,7 @@
+using EggIdentity.Auth;
+using EggIdentity.Contract;
+using EggIdentity.Reports;
+using EggIdentity.Reports.Browser;
 using EggIncognito.Controllers;
 using EggIncognito.Core.Services;
 using EggIncognito.Data.Services;
@@ -15,10 +19,6 @@ using EggIncognito.Services.Inspector;
 using EggIncognito.Services.Predictions;
 using EggIncognito.Services.Predictions.Training;
 using EggIncognito.Services.Routes;
-using EggIdentity.Auth;
-using EggIdentity.Contract;
-using EggIdentity.Reports;
-using EggIdentity.Reports.Browser;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

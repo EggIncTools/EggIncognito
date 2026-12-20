@@ -1,10 +1,10 @@
-using EggSharp.GameData.Artifacts;
 using EggIncognito.Data.Models;
 using EggIncognito.Data.Services;
-using EggSharp.GameData;
 using EggIncognito.Models.Coverage;
 using EggIncognito.Services.Artifacts;
 using EggIncognito.Services.DataApi;
+using EggSharp.GameData;
+using EggSharp.GameData.Artifacts;
 using Microsoft.EntityFrameworkCore;
 
 namespace EggIncognito.Services.Coverage;

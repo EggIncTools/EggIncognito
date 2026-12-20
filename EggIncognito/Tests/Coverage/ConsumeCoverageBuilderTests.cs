@@ -1,6 +1,6 @@
-using EggSharp.GameData.Artifacts;
 using EggIncognito.Models.Coverage;
 using EggIncognito.Services.Coverage;
+using EggSharp.GameData.Artifacts;
 
 namespace EggIncognito.Tests.Coverage;
 

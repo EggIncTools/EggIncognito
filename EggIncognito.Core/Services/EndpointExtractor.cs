@@ -457,7 +457,7 @@ public sealed partial class EndpointExtractor(HarDirs dirs, string? eid, string 
             return;
         }
 
-        void Report(string label, byte[] bytes) {
+        static void Report(string label, byte[] bytes) {
             Console.WriteLine($"=== {label} ({bytes.Length} bytes) ===");
             var ranked = ExtractorConfig.EiAssembly.GetTypes()
                 .Where(t => t.Namespace == "Ei" && !t.IsAbstract && typeof(IMessage).IsAssignableFrom(t))

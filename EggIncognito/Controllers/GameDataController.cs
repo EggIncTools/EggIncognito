@@ -1,6 +1,6 @@
-using EggSharp.GameData;
 using EggIncognito.Services.Auth;
 using EggIncognito.Services.DataApi;
+using EggSharp.GameData;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 

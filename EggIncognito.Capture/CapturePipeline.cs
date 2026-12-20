@@ -35,7 +35,7 @@ public sealed class CapturePipeline {
         CancellationToken ct,
         Func<DashboardFlow, DashboardFlow>? projectForHub = null) =>
         Task.Run(async () => {
-            await foreach (var flow in Queue.Reader.ReadAllAsync()) {
+            await foreach (var flow in Queue.Reader.ReadAllAsync(ct)) {
                 onDequeued?.Invoke(flow);
                 try {
                     var dash = Processor.Process(flow);

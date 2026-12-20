@@ -59,7 +59,7 @@ public sealed class ConfigController(
     }
 
     private ConfigResponse? BestConfig(byte[] bytes) {
-        ConfigResponse? Try(byte[] b) {
+        static ConfigResponse? Try(byte[] b) {
             try {
                 return ConfigResponse.Parser.ParseFrom(b);
             } catch {
@@ -67,7 +67,7 @@ public sealed class ConfigController(
             }
         }
 
-        int Shells(ConfigResponse? c) {
+        static int Shells(ConfigResponse? c) {
             return c?.DlcCatalog?.Shells.Count ?? 0;
         }
 

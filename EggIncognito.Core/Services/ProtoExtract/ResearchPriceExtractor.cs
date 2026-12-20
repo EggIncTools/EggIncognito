@@ -167,7 +167,7 @@ public static class ResearchPriceExtractor {
             return true;
         }
 
-        int SizeOf(string reg, string mnemonic) {
+        static int SizeOf(string reg, string mnemonic) {
             if (mnemonic.EndsWith('b')) return 1;
             if (mnemonic.EndsWith('h')) return 2;
             return reg.Trim()[0] switch {
