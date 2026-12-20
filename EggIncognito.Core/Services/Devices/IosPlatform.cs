@@ -215,20 +215,13 @@ public sealed class IosPlatform(
     }
 
     public override async Task<DeviceProbeResult> ProbeAsync(DeviceTarget target, CancellationToken ct) {
-        var usbmux = await new IosDeviceProbe(runner, target.Target, target.Package).ProbeAsync(ct);
-        if (usbmux.Reachable) return usbmux;
-        if (connections.Ios(target.Target) is not { } conn) {
-            WarnNoSshOnce();
-            return usbmux;
-        }
-
-        var ssh = await new IosSshVersionProbe(conn, target.Package).ProbeAsync(ct);
-        if (!ssh.Reachable) return usbmux;
-
-        logger.LogWarning(
-            "device probe: {Id} usbmux unreachable ({Note}), fell back to ssh -> installed {App}",
-            target.Id, usbmux.Note, ssh.InstalledAppVersion ?? "?");
-        return ssh;
+        var conn = connections.Ios(target.Target);
+        var result = await IosInstalledProbe.ReadAsync(runner, conn, target, (usbmux, ssh) =>
+            logger.LogWarning(
+                "device probe: {Id} usbmux unreachable ({Note}), fell back to ssh -> installed {App}",
+                target.Id, usbmux.Note, ssh.InstalledAppVersion ?? "?"), ct);
+        if (!result.Reachable && conn is null) WarnNoSshOnce();
+        return result;
     }
 
     public override async Task<DeviceResult> RestartAppAsync(DeviceTarget target, CancellationToken ct) {

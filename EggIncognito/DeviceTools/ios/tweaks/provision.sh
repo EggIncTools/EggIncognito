@@ -30,7 +30,7 @@ install_tweak() {
   local tweak=$1 dylib=$2
   shift 2
   step "build $tweak"
-  "$here/build.sh" "$tweak" "$@"
+  bash "$here/build.sh" "$tweak" "$@"
   local deb
   deb=$(ls -t "$here/$tweak"/packages/*.deb | head -1)
   step "install $(basename "$deb")"

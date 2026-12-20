@@ -21,7 +21,10 @@ public sealed class IosStoreUpdateDriver(
     public string StoreName => "App Store";
 
     public async Task<string?> ReadInstalledAsync(DeviceTarget target, CancellationToken ct) {
-        var probe = await new IosDeviceProbe(runner, target.Target, target.Package).ProbeAsync(ct);
+        var ssh = SshConfigured ? new SshDeviceConnection(runner, Endpoint) : null;
+        var probe = await IosInstalledProbe.ReadAsync(runner, ssh, target, (usbmux, _) =>
+            logger.LogInformation("ios installed version for {Id} read over ssh; usbmux said: {Note}",
+                target.Id, usbmux.Note), ct);
         return probe.InstalledAppVersion;
     }
 
@@ -108,8 +111,10 @@ public sealed class IosStoreUpdateDriver(
 
     private bool SshConfigured => !string.IsNullOrEmpty(opts.SshHost) && !string.IsNullOrEmpty(opts.SshKeyPath);
 
+    private SshEndpoint Endpoint => new(opts.SshHost!, opts.SshPort, opts.SshKeyPath!);
+
     private Task<ProcessResult> SshAsync(string remoteCmd, CancellationToken ct) =>
-        runner.RunAsync("ssh", new SshEndpoint(opts.SshHost!, opts.SshPort, opts.SshKeyPath!).SshArgs(remoteCmd), ct);
+        runner.RunAsync("ssh", Endpoint.SshArgs(remoteCmd), ct);
 
     public sealed record Options(
         string? SshHost,
