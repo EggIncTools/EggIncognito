@@ -8,7 +8,7 @@ public sealed class IosStoreCatalog(
     public async Task<string?> LatestVersionAsync(string appId, string? country, CancellationToken ct) {
         try {
             var client = httpFactory.CreateClient("itunes");
-            string url = $"https://itunes.apple.com/lookup?id={appId}";
+            string url = $"https://itunes.apple.com/lookup?id={appId}&t={DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
             if (!string.IsNullOrEmpty(country)) url += $"&country={country}";
             using var resp = await client.GetAsync(url, ct);
             if (!resp.IsSuccessStatusCode) {
