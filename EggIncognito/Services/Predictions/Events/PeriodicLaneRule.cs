@@ -61,20 +61,21 @@ public sealed class PeriodicLaneRule : IEventRule {
             if (dates.Count < MinSamples) continue;
             var gaps = new List<int>(dates.Count - 1);
             for (int i = 1; i < dates.Count; i++) gaps.Add(dates[i].DayNumber - dates[i - 1].DayNumber);
-            if (gaps.Exists(g => g % WeekdayLaneRule.Period != 0 || g < MinGap || g > MaxGap)) continue;
+            if (gaps.Exists(g => g % WeekdayLaneRule.Period != 0 || g < MinGap)) continue;
             var distinct = gaps.Distinct().ToList();
-            if (distinct.Count > MaxDistinctGaps || Switches(gaps) > 1) continue;
+            var host = alternations.FirstOrDefault(a => a.Weekday == group.Key.DayOfWeek
+                                                        && a.Members.Any(m => a.MemberDates(m).IsSupersetOf(dates)));
+            bool regular = distinct.Count <= MaxDistinctGaps && Switches(gaps) <= 1 && gaps.Max() <= MaxGap;
+            if (host is null && !regular) continue;
 
             int period = gaps[^1];
             double meanGap = gaps.Average();
             int expected = (int)Math.Round((history.Last.DayNumber - history.First.DayNumber) / meanGap);
-            var host = alternations.FirstOrDefault(a => a.Weekday == group.Key.DayOfWeek
-                                                        && a.Members.Any(m => a.MemberDates(m).IsSupersetOf(dates)));
             string? ridesOn = host?.Members.First(m => host.MemberDates(m).IsSupersetOf(dates));
             Func<DateOnly, bool>? hostOn = host is null || ridesOn is null
                 ? null
                 : d => string.Equals(host.TypeOn(d), ridesOn, StringComparison.Ordinal);
-            string before = distinct.Count > 1 ? $" ({distinct.First(g => g != period)} before)" : "";
+            string before = distinct.Count > 1 ? $" ({string.Join(" and ", distinct.Where(g => g != period))} before)" : "";
             string riding = ridesOn is null ? "" : $", on {ridesOn} {RuleDates.Weekday(group.Key.DayOfWeek)}s";
             var evidence = new RuleEvidence(
                 dates.Count, Math.Max(expected, dates.Count), occurrences[^1].Start,

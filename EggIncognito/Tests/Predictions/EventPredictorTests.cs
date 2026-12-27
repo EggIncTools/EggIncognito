@@ -186,6 +186,22 @@ public class EventPredictorTests {
         Assert.Contains("42 before", first.Evidence);
     }
 
+    [Theory]
+    [InlineData(0, 28, 70, 98, 126)]
+    [InlineData(0, 70, 98, 126, 154)]
+    public void Predict_IrregularGapsOnCraftingSundays_KeepsMissionCapacity(params int[] daysBack) {
+        var anchor = EventTemplate.End.AddDays(-13);
+        var rows = TemplateRows().Where(r => r.Type != "mission-capacity").ToList();
+        foreach (int back in daysBack) rows.Add(TwoDayRow("mission-capacity", anchor.AddDays(-back)));
+
+        var lane = EventPredictor.Predict(rows, EventTemplate.AsOf, 56, Strategy)
+            .Where(p => p.Kind == EventRuleKind.Periodic && p.Type == "mission-capacity" && !p.Ultra)
+            .ToList();
+
+        var first = Assert.Single(lane, p => NoonEastern.LocalDate(p.PredictedStart) == anchor.AddDays(28));
+        Assert.True(first.Confidence > 0.5);
+    }
+
     [Fact]
     public void Predict_FourWeekRunOnWeeklyGrid_DoesNotBecomeLane() {
         var monday = EventTemplate.End.AddDays(-5);
